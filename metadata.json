@@ -1,0 +1,6 @@
+{
+  "name": "CLISHQ",
+  "description": "Whimsical independent fashion label blending romantic vintage silhouettes, fairytale detailing, and contemporary Y2K tailoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
