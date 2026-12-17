@@ -1,5 +1,6 @@
 import React from 'react';
 import { Garment, GarmentColor } from '../types';
+import { OptimizedPicture } from './OptimizedPicture';
 import { BlossomMotifIcon, StarSparkleIcon } from './icons/WhimsicalMotifs';
 
 interface GarmentVisualProps {
@@ -7,6 +8,9 @@ interface GarmentVisualProps {
   activeColor?: GarmentColor;
   viewMode?: 'editorial' | 'alternate' | 'sketch' | 'fabric';
   hovered?: boolean;
+  decorative?: boolean;
+  priority?: boolean;
+  sizes?: string;
   className?: string;
 }
 
@@ -20,29 +24,38 @@ export const GarmentVisual: React.FC<GarmentVisualProps> = ({
   activeColor,
   viewMode = 'editorial',
   hovered = false,
+  decorative = false,
+  priority = false,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px',
   className = 'w-full h-full',
 }) => {
   const color = activeColor || garment.colors[0];
 
   if (viewMode === 'editorial' || viewMode === 'alternate') {
     const showHover = viewMode === 'alternate' || hovered;
+    const primaryAlt = decorative ? '' : garment.imageAlt;
+    const alternateAlt = decorative ? '' : garment.hoverImageAlt;
 
     if (garment.studioPlate) {
       return (
         <div className={`relative overflow-hidden bg-[#FFFFFF] ${className}`}>
-          <img
+          <OptimizedPicture
             src={garment.primaryImage}
-            alt={garment.name}
-            referrerPolicy="no-referrer"
-            className={`absolute inset-0 w-full h-full object-contain p-3.5 transition-all duration-500 ease-out ${
+            alt={primaryAlt}
+            ariaHidden={decorative || showHover ? true : undefined}
+            priority={priority && !showHover}
+            sizes={sizes}
+            imgClassName={`absolute inset-0 w-full h-full object-contain p-3.5 transition-all duration-500 ease-out ${
               showHover ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
             }`}
           />
-          <img
+          <OptimizedPicture
             src={garment.hoverImage}
-            alt={`${garment.name} collection look`}
-            referrerPolicy="no-referrer"
-            className={`absolute inset-0 w-full h-full object-contain p-3 transition-all duration-500 ease-out ${
+            alt={alternateAlt}
+            ariaHidden={decorative || !showHover ? true : undefined}
+            priority={priority && showHover}
+            sizes={sizes}
+            imgClassName={`absolute inset-0 w-full h-full object-contain p-3 transition-all duration-500 ease-out ${
               showHover ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
           />
@@ -52,19 +65,23 @@ export const GarmentVisual: React.FC<GarmentVisualProps> = ({
 
     return (
       <div className={`relative overflow-hidden bg-[#FFFFFF] ${className}`}>
-        <img
+        <OptimizedPicture
           src={garment.primaryImage}
-          alt={garment.name}
-          referrerPolicy="no-referrer"
-          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
+          alt={primaryAlt}
+          ariaHidden={decorative || showHover ? true : undefined}
+          priority={priority && !showHover}
+          sizes={sizes}
+          imgClassName={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
             garment.imageFocus || 'object-center'
           } ${showHover ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}
         />
-        <img
+        <OptimizedPicture
           src={garment.hoverImage}
-          alt={`${garment.name} alternate editorial angle`}
-          referrerPolicy="no-referrer"
-          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
+          alt={alternateAlt}
+          ariaHidden={decorative || !showHover ? true : undefined}
+          priority={priority && showHover}
+          sizes={sizes}
+          imgClassName={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
             showHover ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
           }`}
         />
@@ -121,7 +138,13 @@ export const GarmentVisual: React.FC<GarmentVisualProps> = ({
       </div>
 
       <div className="relative z-10 my-auto flex flex-col items-center">
-        <svg viewBox="0 0 220 260" className="w-56 h-64" aria-label={`${garment.name} silhouette`}>
+        <svg
+          viewBox="0 0 220 260"
+          className="w-56 h-64"
+          role={decorative ? undefined : 'img'}
+          aria-hidden={decorative ? true : undefined}
+          aria-label={decorative ? undefined : `${garment.name} technical silhouette pattern illustration`}
+        >
           <line x1="110" y1="12" x2="110" y2="248" stroke="#49332E" strokeOpacity="0.22" strokeDasharray="3 3" />
           <line x1="28" y1="108" x2="192" y2="108" stroke="#49332E" strokeOpacity="0.18" strokeDasharray="3 3" />
           {renderSilhouettePath(garment.silhouette, color.hex, color.trimHex)}

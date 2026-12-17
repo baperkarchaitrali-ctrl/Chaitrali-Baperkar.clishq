@@ -46,6 +46,17 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
     setViewMode('editorial');
   }, [garment]);
 
+  useEffect(() => {
+    if (!sizeGuideOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSizeGuideOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sizeGuideOpen]);
+
   const activeColor = garment.colors[selectedColorIdx] || garment.colors[0];
   const wishlisted = isWishlisted(garment.id);
 
@@ -74,7 +85,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
           onClick={() => navigate({ view: 'shop', category: garment.category, collection: 'all' })}
           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FAF6F2] chrome-ring bg-[#362420] hover:bg-[#FAF6F2] hover:text-[#49332E] px-4 py-2 rounded-full mb-8 cursor-pointer transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Wardrobe</span>
         </button>
 
@@ -87,6 +98,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 garment={garment}
                 activeColor={activeColor}
                 viewMode={viewMode}
+                priority
+                sizes="(max-width: 1024px) 100vw, 680px"
                 className="w-full h-full"
               />
               {garment.badge && (
@@ -109,13 +122,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
             </div>
 
             {/* Thumbnail View Switcher */}
-            <div className="grid grid-cols-4 gap-3">
+            <div role="group" aria-label="Product gallery views" className="grid grid-cols-4 gap-2 sm:gap-3">
               {galleryTabs.map((tab) => {
                 const active = viewMode === tab.mode;
                 return (
                   <button
                     key={tab.mode}
                     type="button"
+                    aria-pressed={active}
+                    aria-label={`View ${tab.label.toLowerCase()} for ${garment.name}`}
                     onClick={() => setViewMode(tab.mode)}
                     className={`group rounded-2xl overflow-hidden border transition-all cursor-pointer text-left ${
                       active
@@ -128,11 +143,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                         garment={garment}
                         activeColor={activeColor}
                         viewMode={tab.mode}
+                        decorative
+                        sizes="160px"
                         className="w-full h-full"
                       />
                     </div>
                     <div
-                      className={`px-2.5 py-2 text-[10px] uppercase tracking-[0.14em] text-center truncate ${
+                      className={`px-1.5 sm:px-2.5 py-2 text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.14em] text-center truncate ${
                         active
                           ? 'bg-[#E6B8C7] text-[#49332E] font-semibold'
                           : 'text-[#49332E]'
@@ -158,11 +175,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               >
                 {collectionMeta.title}
               </button>
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <h1 className="font-pixel text-2xl sm:text-3xl text-[#49332E] leading-tight">
+                  <span className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#49332E]/85 mb-1">
+                    Y2K Fashion
+                  </span>
                   {garment.name}
                 </h1>
-                <span className="font-semibold text-2xl text-[#000000] tabular-nums shrink-0">
+                <span className="font-semibold text-2xl text-[#000000] tabular-nums shrink-0 mt-3">
                   {formatRupees(garment.price)}
                 </span>
               </div>
@@ -185,13 +205,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   {activeColor.name} · {activeColor.finish}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div role="group" aria-label="Select colourway" className="flex flex-wrap items-center gap-3">
                 {garment.colors.map((color, idx) => {
                   const selected = idx === selectedColorIdx;
                   return (
                     <button
                       key={color.name}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => setSelectedColorIdx(idx)}
                       className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs transition-all cursor-pointer ${
                         selected
@@ -200,6 +221,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                       }`}
                     >
                       <span
+                        aria-hidden="true"
                         className="w-3.5 h-3.5 rounded-full border border-[#49332E]/40"
                         style={{ backgroundColor: color.hex }}
                       />
@@ -221,17 +243,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                   onClick={() => setSizeGuideOpen(true)}
                   className="inline-flex items-center gap-1.5 text-[#49332E] hover:text-[#000000] underline underline-offset-4 cursor-pointer"
                 >
-                  <Ruler className="w-3.5 h-3.5" />
+                  <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Atelier Size Guide</span>
                 </button>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div role="group" aria-label="Select size" className="flex flex-wrap gap-2">
                 {garment.sizes.map((size) => {
                   const active = selectedSize === size;
                   return (
                     <button
                       key={size}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setSelectedSize(size)}
                       className={`min-w-[52px] px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wider transition-all cursor-pointer border ${
                         active
@@ -248,15 +271,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
 
             {/* Quantity + Actions */}
             <div className="pt-2 space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="inline-flex items-center rounded-full border border-[#49332E]/35 bg-[#FFFFFF] px-2">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                <div className="inline-flex items-center rounded-full border border-[#49332E]/35 bg-[#FFFFFF] px-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     className="p-2.5 text-[#49332E] hover:text-[#000000] cursor-pointer"
                     aria-label="Decrease quantity"
                   >
-                    <Minus className="w-4 h-4" />
+                    <Minus className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <span className="px-3 text-sm text-[#000000] tabular-nums">{quantity}</span>
                   <button
@@ -265,16 +288,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                     className="p-2.5 text-[#49332E] hover:text-[#000000] cursor-pointer"
                     aria-label="Increase quantity"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => void handleAddToBag()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#49332E] text-[#FAF6F2] chrome-ring text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#362420] transition-colors cursor-pointer"
+                  className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 py-3.5 px-5 sm:px-6 rounded-full bg-[#49332E] text-[#FAF6F2] chrome-ring text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] hover:bg-[#362420] transition-colors cursor-pointer"
                 >
-                  <AtelierBagIcon className="w-4 h-4 text-[#E6B8C7]" />
+                  <AtelierBagIcon className="w-4 h-4 text-[#E6B8C7] shrink-0" />
                   <span>Add to Bag · {formatRupees(garment.price * quantity)}</span>
                 </button>
               </div>
@@ -351,7 +374,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="CLISHQ Atelier Size Guide"
+            aria-labelledby="size-guide-title"
             className="relative z-10 max-w-2xl w-full bg-[#FAF6F2] text-[#000000] rounded-3xl atelier-frame p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-4">
@@ -359,9 +382,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 <p className="text-xs uppercase tracking-[0.22em] text-[#49332E] font-semibold">
                   Fit &amp; Measurements
                 </p>
-                <h3 className="mt-1 font-pixel text-2xl sm:text-3xl text-[#49332E]">
+                <h2 id="size-guide-title" className="mt-1 font-pixel text-2xl sm:text-3xl text-[#49332E]">
                   CLISHQ Size Guide
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
@@ -369,7 +392,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 className="p-2 text-[#49332E] hover:bg-[#E6B8C7]/45 rounded-full cursor-pointer transition-colors"
                 aria-label="Close size guide"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -377,9 +400,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
               <p className="text-xs text-[#000000]/80">
                 Body measurements for fitted bodices, tailored blazers, and waisted skirts.
               </p>
-              <div className="inline-flex rounded-full bg-[#FFFFFF] p-1 border border-[#D8DFE8]">
+              <div
+                role="group"
+                aria-label="Measurement unit"
+                className="inline-flex rounded-full bg-[#FFFFFF] p-1 border border-[#D8DFE8]"
+              >
                 <button
                   type="button"
+                  aria-pressed={unitSystem === 'in'}
                   onClick={() => setUnitSystem('in')}
                   className={`px-3 py-1 rounded-full text-xs cursor-pointer transition-colors ${
                     unitSystem === 'in'
@@ -391,6 +419,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ productId 
                 </button>
                 <button
                   type="button"
+                  aria-pressed={unitSystem === 'cm'}
                   onClick={() => setUnitSystem('cm')}
                   className={`px-3 py-1 rounded-full text-xs cursor-pointer transition-colors ${
                     unitSystem === 'cm'

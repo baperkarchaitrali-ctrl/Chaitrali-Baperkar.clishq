@@ -21,6 +21,7 @@ import {
 } from 'firebase/firestore';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../firebase';
 import { getGarmentById } from '../data/catalog';
+import { getPathForRoute, resolveBrowserUrl } from '../data/routes';
 import {
   AppRoute,
   BagItem,
@@ -72,9 +73,15 @@ interface CheckoutPayload {
   paymentMethod: PaymentMethod;
 }
 
+interface NavigateOptions {
+  replace?: boolean;
+  skipScroll?: boolean;
+}
+
 interface StoreContextValue {
   route: AppRoute;
-  navigate: (next: AppRoute) => void;
+  navigate: (next: AppRoute, options?: NavigateOptions) => void;
+  syncUrlPath: (next: AppRoute) => void;
   user: User | null;
   authReady: boolean;
   authError: string | null;
@@ -113,7 +120,7 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [route, setRoute] = useState<AppRoute>({ view: 'home' });
+  const [route, setRoute] = useState<AppRoute>(() => resolveBrowserUrl().route);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -136,10 +143,50 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [bagPulseKey, setBagPulseKey] = useState(0);
   const [lastAddedLabel, setLastAddedLabel] = useState<string | null>(null);
 
-  const navigate = (next: AppRoute) => {
+  const navigate = (next: AppRoute, options?: NavigateOptions) => {
+    const targetPath = getPathForRoute(next);
+    if (typeof window !== 'undefined') {
+      const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (currentFull !== targetPath) {
+        if (options?.replace) {
+          window.history.replaceState(null, '', targetPath);
+        } else {
+          window.history.pushState(null, '', targetPath);
+        }
+      }
+    }
     setRoute(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!options?.skipScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
+
+  const syncUrlPath = (next: AppRoute) => {
+    if (typeof window === 'undefined') return;
+    const targetPath = getPathForRoute(next);
+    const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (currentFull !== targetPath) {
+      window.history.replaceState(null, '', targetPath);
+    }
+  };
+
+  useEffect(() => {
+    const initial = resolveBrowserUrl();
+    if (initial.needsRedirect) {
+      window.history.replaceState(null, '', initial.canonicalPath);
+    }
+
+    const handlePopState = () => {
+      const resolved = resolveBrowserUrl();
+      if (resolved.needsRedirect) {
+        window.history.replaceState(null, '', resolved.canonicalPath);
+      }
+      setRoute(resolved.route);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     if (!user) {
@@ -610,6 +657,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       value={{
         route,
         navigate,
+        syncUrlPath,
         user,
         authReady,
         authError,

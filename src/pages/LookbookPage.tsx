@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { LOOKBOOK_SPREADS, formatRupees, getGarmentById } from '../data/catalog';
+import { getProductPath } from '../data/routes';
+import { OptimizedPicture } from '../components/OptimizedPicture';
 import { RibbonBowIcon, StarSparkleIcon } from '../components/icons/WhimsicalMotifs';
 
 export const LookbookPage: React.FC = () => {
@@ -19,7 +21,7 @@ export const LookbookPage: React.FC = () => {
               <span>CLISHQ Digital Zine · Autumn / Winter</span>
             </div>
             <h1 className="mt-3 font-pixel text-4xl sm:text-5xl text-[#FAF6F2]">
-              The Campaign Lookbook
+              Y2K Fashion Campaign Lookbook
             </h1>
           </div>
           <p className="text-sm text-[#FAF6F2]/80 max-w-md">
@@ -54,11 +56,13 @@ export const LookbookPage: React.FC = () => {
                     }`}
                   >
                     <div className="rounded-3xl overflow-hidden atelier-frame bg-[#FFFFFF] p-3 aspect-[4/5] shadow-xl relative">
-                      <img
+                      <OptimizedPicture
                         src={spread.image}
-                        alt={spread.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain"
+                        alt={spread.imageAlt}
+                        priority={index === 0}
+                        sizes="(max-width: 1024px) 100vw, 560px"
+                        className="block w-full h-full"
+                        imgClassName="w-full h-full object-contain"
                       />
                       <div className="absolute bottom-4 left-4 right-4 px-4 py-2.5 rounded-xl bg-[#362420] text-[#FAF6F2] chrome-ring text-xs tracking-wider flex items-center justify-between">
                         <span>{spread.photographerNote}</span>
@@ -118,6 +122,7 @@ export const LookbookPage: React.FC = () => {
                       <div className="flex flex-wrap items-center gap-3">
                         <button
                           type="button"
+                          aria-expanded={isExpanded}
                           onClick={() => setOpenLookId(isExpanded ? '' : spread.id)}
                           className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer transition-colors ${
                             isChocolate
@@ -126,7 +131,7 @@ export const LookbookPage: React.FC = () => {
                           }`}
                         >
                           <span>{isExpanded ? 'Hide Look Pieces' : 'Shop This Look'}</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
 
@@ -146,23 +151,30 @@ export const LookbookPage: React.FC = () => {
                                     : 'bg-[#FFFFFF] border-[#D8DFE8] text-[#000000]'
                                 }`}
                               >
-                                <div
-                                  onClick={() => navigate({ view: 'product', productId: g.id })}
-                                  className="flex items-center gap-3 min-w-0 cursor-pointer"
+                                <a
+                                  href={getProductPath(g.id)}
+                                  onClick={(e) => {
+                                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                      e.preventDefault();
+                                      navigate({ view: 'product', productId: g.id });
+                                    }
+                                  }}
+                                  className="flex items-center gap-3 min-w-0 cursor-pointer flex-1 group"
                                 >
                                   <div className="w-12 h-14 rounded-lg shrink-0 overflow-hidden bg-[#FFFFFF] border border-[#D8DFE8] p-0.5">
-                                    <img
+                                    <OptimizedPicture
                                       src={g.primaryImage}
-                                      alt={g.name}
-                                      referrerPolicy="no-referrer"
-                                      className={`w-full h-full ${
+                                      alt={g.imageAlt}
+                                      sizes="56px"
+                                      className="block w-full h-full"
+                                      imgClassName={`w-full h-full ${
                                         g.studioPlate ? 'object-contain' : 'object-cover'
                                       }`}
                                     />
                                   </div>
                                   <div className="min-w-0">
                                     <p
-                                      className={`font-medium text-base truncate hover:underline ${
+                                      className={`font-medium text-base truncate group-hover:underline ${
                                         isChocolate ? 'text-[#FAF6F2]' : 'text-[#49332E]'
                                       }`}
                                     >
@@ -170,16 +182,17 @@ export const LookbookPage: React.FC = () => {
                                     </p>
                                     <p
                                       className={`text-xs tabular-nums ${
-                                        isChocolate ? 'text-[#E6B8C7]' : 'text-[#000000]/75'
+                                        isChocolate ? 'text-[#E6B8C7]' : 'text-[#000000]/80'
                                       }`}
                                     >
                                       {formatRupees(g.price)} · {firstColor.name}
                                     </p>
                                   </div>
-                                </div>
+                                </a>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <button
                                     type="button"
+                                    aria-label={`Add ${g.name} size ${defaultSize} to shopping bag`}
                                     onClick={() =>
                                       void addToBag(
                                         g,

@@ -21,13 +21,14 @@
     scroll-behavior: smooth;
     background-color: #49332E;
     color: #FAF6F2;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #49332E;
     color: #FAF6F2;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3 {
@@ -58,6 +59,17 @@
     font-family: var(--font-editorial);
     font-weight: 800;
     font-style: normal;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid #e6b8c7;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(54, 36, 32, 0.72);
   }
 }
 

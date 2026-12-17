@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { CAMPAIGN_IMAGES } from '../data/catalog';
+import { getProductPath } from '../data/routes';
+import { OptimizedPicture } from '../components/OptimizedPicture';
 import {
   BlossomMotifIcon,
   RibbonBowIcon,
@@ -42,21 +44,25 @@ export const AboutPage: React.FC = () => {
     {
       src: CAMPAIGN_IMAGES.vintageDaydream,
       label: 'Sylvan Moss Halter',
+      alt: 'Moss-green botanical floral mesh halter top with deep neckline and handkerchief hem styled on a white mannequin',
       id: 'moss-fairy-halter',
     },
     {
       src: CAMPAIGN_IMAGES.afterHours,
       label: 'Mulberry Crescent Hobo',
+      alt: 'Glossy burgundy-mulberry pleated crescent hobo shoulder bag with metallic logo badge and silver rings',
       id: 'mulberry-crescent-hobo',
     },
     {
       src: CAMPAIGN_IMAGES.playfulY2k,
       label: 'Star-Patch Denim Mini',
+      alt: 'Washed blue Y2K denim mini skirt with three stitched dark indigo star appliqués and frayed lower edge',
       id: 'star-patch-denim-mini',
     },
     {
       src: CAMPAIGN_IMAGES.heroClips,
       label: 'Silver Bow Clip Duo',
+      alt: 'Sculpted silver metallic bow hair clips and ribbon barrettes set with baby-pink crystal heart accents',
       id: 'silver-bow-barrette-set',
     },
   ];
@@ -72,9 +78,9 @@ export const AboutPage: React.FC = () => {
               <span>Independent Fashion Label</span>
             </div>
             <h1 className="font-pixel text-3xl sm:text-5xl leading-[1.06] text-[#FAF6F2]">
-              Born between a vintage salon and a{' '}
+              Y2K Fashion Born Between a Vintage Salon &amp;{' '}
               <span className="bg-[#E6B8C7] text-[#49332E] px-2 py-0.5 rounded-md">
-                late-90s cutting room.
+                Late-90s Cutting Room.
               </span>
             </h1>
             <p className="text-base text-[#FAF6F2]/85 leading-relaxed">
@@ -83,23 +89,32 @@ export const AboutPage: React.FC = () => {
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             {moodboardItems.map((piece) => (
-              <div
+              <a
                 key={piece.id}
-                onClick={() => navigate({ view: 'product', productId: piece.id })}
+                href={getProductPath(piece.id)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate({ view: 'product', productId: piece.id });
+                  }
+                }}
                 className="rounded-2xl overflow-hidden bg-[#FFFFFF] p-3 atelier-frame aspect-square cursor-pointer hover:scale-[1.02] transition-transform flex flex-col justify-between"
               >
+                <span className="sr-only">Inspect {piece.label}: </span>
                 <div className="flex-1 min-h-0">
-                  <img
+                  <OptimizedPicture
                     src={piece.src}
-                    alt={piece.label}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain"
+                    alt={piece.alt}
+                    priority
+                    sizes="(max-width: 1024px) 44vw, 280px"
+                    className="block w-full h-full"
+                    imgClassName="w-full h-full object-contain"
                   />
                 </div>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-[#49332E] text-center pt-1 font-semibold truncate">
                   {piece.label}
                 </p>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -155,7 +170,7 @@ export const AboutPage: React.FC = () => {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#49332E] text-[#FAF6F2] chrome-ring text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#362420] transition-colors cursor-pointer self-start sm:self-auto"
             >
               <span>Browse the Rack</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 

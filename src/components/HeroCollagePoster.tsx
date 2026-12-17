@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { OptimizedPicture } from './OptimizedPicture';
 import { StarSparkleIcon } from './icons/WhimsicalMotifs';
 
 interface CollageTile {
@@ -19,7 +20,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-top-left',
     productId: 'berry-ruched-halter',
     src: '/assets/products/top_berry_halter.jpg',
-    alt: 'Berry Ruched Floral Halter',
+    alt: 'Crushed berry-rose ruched bust halter top with denim shorts styled on a mannequin in the Clishq hero collage',
     tape: 'center',
     className:
       'top-[8%] left-[1%] w-[42vw] max-w-[172px] aspect-[3/4] -rotate-6 z-[6]',
@@ -28,7 +29,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-top-center',
     productId: 'pearl-shimmer-tiered',
     src: '/assets/products/maxi_pearl_chiffon.jpg',
-    alt: 'Rose-Pearl Shimmer Tiered Maxi',
+    alt: 'Pearlescent blush-pink organza maxi skirt with diagonal ruffle tiers featured in the hero poster',
     chromePin: true,
     className:
       'top-[11%] left-[35%] w-[35vw] max-w-[144px] aspect-[4/5] rotate-5 z-[8]',
@@ -37,7 +38,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-top-right',
     productId: 'silver-bow-barrette-set',
     src: '/assets/products/clips_silver_bow_set.jpg',
-    alt: 'Silver Satin-Finish Bow Clip Duo',
+    alt: 'Mirror-silver ribbon bow barrettes with faceted pink crystal hearts arranged in the mobile hero collage',
     tape: 'left',
     className:
       'top-[9%] right-[1%] w-[28vw] max-w-[116px] aspect-square rotate-11 z-[7]',
@@ -46,7 +47,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-bottom-left',
     productId: 'star-patch-denim-mini',
     src: '/assets/products/mini_star_patch_denim.jpg',
-    alt: 'Star-Patch Raw-Hem Denim Mini',
+    alt: 'Washed blue Y2K denim mini skirt with three indigo star appliqués and frayed hem in the mobile hero collage',
     chromePin: true,
     className:
       'bottom-[23%] left-[1%] w-[41vw] max-w-[168px] aspect-[4/3] rotate-6 z-[7]',
@@ -55,7 +56,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-bottom-mid',
     productId: 'moss-fairy-halter',
     src: '/assets/products/top_sage_halter.jpg',
-    alt: 'Sylvan Moss Handkerchief Halter',
+    alt: 'Olive-sage floral mesh handkerchief halter top styled on a mannequin in the lower hero collage',
     className:
       'bottom-[26%] left-[35%] w-[31vw] max-w-[130px] aspect-[3/4] -rotate-8 z-[5]',
   },
@@ -63,7 +64,7 @@ const MOBILE_COLLAGE_TILES: CollageTile[] = [
     id: 'm-bottom-right',
     productId: 'mulberry-crescent-hobo',
     src: '/assets/products/bag_mulberry_crescent.jpg',
-    alt: 'Mulberry Leather Crescent Hobo',
+    alt: 'Glossy burgundy-mulberry pleated crescent hobo bag with silver ring hardware in the hero collage',
     tape: 'right',
     className:
       'bottom-[21%] right-[1%] w-[38vw] max-w-[158px] aspect-[4/5] -rotate-5 z-[8]',
@@ -75,7 +76,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-upper-left',
     productId: 'berry-ruched-halter',
     src: '/assets/products/top_berry_halter.jpg',
-    alt: 'Berry Ruched Floral Halter',
+    alt: 'Dusty berry floral Y2K halter top with twisted ruched bust and frayed denim shorts on a mannequin',
     tape: 'center',
     className:
       'top-[8%] left-[2%] lg:left-[3%] w-[20vw] max-w-[258px] aspect-[3/4] -rotate-6 z-[7]',
@@ -84,7 +85,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-upper-mid-left',
     productId: 'silver-bow-barrette-set',
     src: '/assets/products/clips_silver_bow_set.jpg',
-    alt: 'Silver Satin-Finish Bow Clip Duo',
+    alt: 'Sculpted silver bow hair clips and metallic ribbon barrettes with pale rose heart crystals',
     chromePin: true,
     className:
       'top-[6%] left-[25%] lg:left-[26%] w-[14vw] max-w-[180px] aspect-square rotate-8 z-[5]',
@@ -93,7 +94,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-upper-center-pink',
     productId: 'foldover-pleat-mini',
     src: '/assets/products/mini_pleated_foldover.jpg',
-    alt: 'Ivory Fold-Over Pleated Mini',
+    alt: 'Heather grey box-pleated Y2K mini skirt with ivory ribbed fold-over waist and twin buckles',
     tape: 'right',
     className:
       'top-[13%] left-[44%] w-[13vw] max-w-[172px] aspect-[4/3] -rotate-5 z-[4]',
@@ -102,7 +103,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-upper-center-right',
     productId: 'pearl-shimmer-tiered',
     src: '/assets/products/maxi_pearl_chiffon.jpg',
-    alt: 'Rose-Pearl Shimmer Tiered Maxi',
+    alt: 'Shimmering blush-mauve organza fairy maxi skirt with cascading diagonal chiffon ruffles',
     tape: 'left',
     className:
       'top-[6%] right-[22%] lg:right-[21%] w-[17vw] max-w-[225px] aspect-[3/4] rotate-4 z-[8]',
@@ -111,7 +112,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-upper-right',
     productId: 'midnight-star-chain-bag',
     src: '/assets/products/bag_midnight_chain.jpg',
-    alt: 'Midnight Star-Chain Shoulder Bag',
+    alt: 'Black Y2K faux-leather shoulder bag draped in layered silver star-charm chains and metal studs',
     chromePin: true,
     className:
       'top-[11%] right-[1.5%] lg:right-[3%] w-[18.5vw] max-w-[240px] aspect-[4/5] -rotate-7 z-[6]',
@@ -120,7 +121,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-lower-left',
     productId: 'star-patch-denim-mini',
     src: '/assets/products/mini_star_patch_denim.jpg',
-    alt: 'Star-Patch Raw-Hem Denim Mini',
+    alt: 'Faded blue denim mini skirt with three stitched dark-indigo star patches and frayed hem',
     className:
       'bottom-[14%] left-[4%] lg:left-[6%] w-[19.5vw] max-w-[252px] aspect-[4/3] rotate-6 z-[8]',
   },
@@ -128,7 +129,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-lower-mid-left',
     productId: 'moss-fairy-halter',
     src: '/assets/products/top_sage_halter.jpg',
-    alt: 'Sylvan Moss Handkerchief Halter',
+    alt: 'Moss-green botanical print chiffon halter top with plunging neckline and handkerchief hem',
     tape: 'right',
     className:
       'bottom-[16%] left-[30%] lg:left-[31%] w-[15.5vw] max-w-[210px] aspect-[3/4] -rotate-5 z-[6]',
@@ -137,7 +138,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-lower-mid-right',
     productId: 'monarch-butterfly-maxi',
     src: '/assets/products/maxi_butterfly_mesh.jpg',
-    alt: 'Monarch Mesh Mermaid Maxi',
+    alt: 'Taupe stretch-mesh maxi skirt covered in monarch butterfly prints with waist tie and fluted hem',
     className:
       'bottom-[12%] right-[25%] lg:right-[26%] w-[15vw] max-w-[198px] aspect-[3/4] rotate-7 z-[7]',
   },
@@ -145,7 +146,7 @@ const DESKTOP_COLLAGE_TILES: CollageTile[] = [
     id: 'd-lower-right',
     productId: 'mulberry-crescent-hobo',
     src: '/assets/products/bag_mulberry_crescent.jpg',
-    alt: 'Mulberry Leather Crescent Hobo',
+    alt: 'Pebbled deep mulberry crescent shoulder bag with pleated front panel and silver O-ring hardware',
     tape: 'center',
     chromePin: true,
     className:
@@ -161,9 +162,9 @@ const CollageCutoutCard: React.FC<{
     <button
       type="button"
       onClick={() => onSelect(tile.productId)}
-      aria-label={`Inspect ${tile.alt}`}
       className={`group absolute ${tile.className} bg-[#FAF6F2] p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-[#D8DFE8] shadow-[0_18px_42px_rgba(20,11,9,0.58)] hover:scale-[1.04] hover:z-30 transition-transform duration-300 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6B8C7]`}
     >
+      <span className="sr-only">Inspect piece in boutique: </span>
       {/* Baby Pink Archival Tape Strip */}
       {tile.tape && (
         <span
@@ -189,11 +190,13 @@ const CollageCutoutCard: React.FC<{
       )}
 
       <div className="w-full h-full bg-[#FFFFFF] rounded-lg sm:rounded-xl overflow-hidden border border-[#49332E]/10 p-1">
-        <img
+        <OptimizedPicture
           src={tile.src}
           alt={tile.alt}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+          priority
+          sizes="(max-width: 767px) 42vw, 258px"
+          className="block w-full h-full"
+          imgClassName="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
       </div>
     </button>
@@ -275,7 +278,7 @@ export const HeroCollagePoster: React.FC = () => {
         >
           {/* High-contrast Editorial Micro-Label Pill Strip so text never blends into white cutout plates */}
           <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
-            <span className="inline-block text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E6B8C7] bg-[#362420]/90 border border-[#D8DFE8]/35 px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
+            <span className="inline-block text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#E6B8C7] bg-[#362420]/90 border border-[#D8DFE8]/35 px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
               A Little Out of the Ordinary
             </span>
             <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.22em] text-[#D8DFE8] bg-[#362420]/90 border border-[#D8DFE8]/35 px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
@@ -283,7 +286,7 @@ export const HeroCollagePoster: React.FC = () => {
             </span>
           </div>
 
-          <h1 aria-label="CLISHQ" className="w-full overflow-visible">
+          <div aria-label="CLISHQ" className="w-full overflow-visible">
             <span className="sr-only">CLISHQ</span>
 
             {/* Mobile Wide Stretched Editorial Wordmark (Strong vertical impact + edge-to-edge stretch) */}
@@ -379,12 +382,12 @@ export const HeroCollagePoster: React.FC = () => {
                 CLISHQ
               </text>
             </svg>
-          </h1>
+          </div>
 
           {/* Slim Metallic Chrome Accent Bar & Baby Pink Sub-Tag */}
-          <div className="mt-2 sm:mt-3 flex items-center gap-3 px-0.5">
+          <div className="mt-2 sm:mt-3 flex items-center gap-2 sm:gap-3 px-0.5">
             <div className="chrome-hairline flex-1" aria-hidden="true" />
-            <span className="text-[9.5px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#FAF6F2] bg-[#362420]/90 px-3 py-1 rounded-full border border-[#D8DFE8]/50 whitespace-nowrap shadow-sm">
+            <span className="text-[9.5px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.24em] text-[#FAF6F2] bg-[#362420]/90 px-2.5 sm:px-3 py-1 rounded-full border border-[#D8DFE8]/50 whitespace-nowrap shadow-sm">
               Halters · Minis · Maxis · Bags
             </span>
             <div className="chrome-hairline flex-1" aria-hidden="true" />
@@ -393,9 +396,14 @@ export const HeroCollagePoster: React.FC = () => {
 
         {/* Bottom Editorial Footer Bar with High-Contrast CTA */}
         <div className="relative z-20 pt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 border-t border-[#D8DFE8]/30 bg-[#49332E]/92 sm:bg-transparent backdrop-blur-xs sm:backdrop-blur-none -mx-4 px-4 sm:mx-0 sm:px-0 py-2 sm:py-0">
-          <p className="text-xs sm:text-sm text-[#FAF6F2]/90 max-w-md leading-snug sm:leading-relaxed sm:bg-[#362420]/80 sm:backdrop-blur-xs sm:px-3.5 sm:py-2.5 sm:rounded-xl sm:border sm:border-[#D8DFE8]/25">
-            Playful Y2K silhouettes in chocolate brown, baby pink, off-white, and mirror silver. Tap any garment plate to inspect.
-          </p>
+          <div className="max-w-lg sm:bg-[#362420]/85 sm:backdrop-blur-xs sm:px-4 sm:py-3 sm:rounded-xl sm:border sm:border-[#D8DFE8]/30 space-y-1">
+            <h1 className="font-pixel text-lg sm:text-2xl text-[#FAF6F2] leading-tight">
+              Y2K Fashion for the Modern It-Girl
+            </h1>
+            <p className="text-[11px] sm:text-xs text-[#E6B8C7]/95 leading-snug">
+              Playful Y2K silhouettes in chocolate brown, baby pink, off-white, and mirror silver. Tap any garment plate to inspect.
+            </p>
+          </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button

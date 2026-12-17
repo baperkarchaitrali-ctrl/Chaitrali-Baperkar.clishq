@@ -15,6 +15,19 @@ export const SHEET_IMAGES = {
   maxis: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_1.24.16_PM_b33a4753.jpeg',
 } as const;
 
+export const SHEET_IMAGE_ALTS = {
+  halters:
+    'Nine-piece Y2K halter and camisole styling sheet displaying sage mesh, berry ruched, paisley, and pinstripe tops on white torso mannequins with layered necklaces and shoulder bags',
+  bags:
+    'Eleven-piece vintage handbag archive showing slouchy mulberry, distressed olive, black studded, and glazed navy Y2K shoulder bags with silver chains and buckles',
+  clips:
+    'Flat-lay silver hair clip collection featuring metallic bow barrettes with pink heart crystals, rhinestone star pins, cut-out flower clips, and glitter snap pins',
+  minis:
+    'Ten-piece Y2K mini skirt archive displaying washed blue and black denim minis with star patches, brass O-ring belts, cargo flap pockets, and a pleated grey knit fold-over skirt',
+  maxis:
+    'Sixteen-piece fairy and boho maxi skirt grid showing tiered paisley, suede corset lace-up, butterfly mesh, moss floral wrap, and shimmering rose organza skirts',
+} as const;
+
 export const CAMPAIGN_IMAGES = {
   heroPrimary: '/assets/products/top_berry_halter.jpg',
   heroSecondary: '/assets/products/maxi_pearl_chiffon.jpg',
@@ -54,6 +67,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     accentBg: '#FAF6F2',
     accentText: '#49332E',
     image: '/assets/products/maxi_pearl_chiffon.jpg',
+    imageAlt:
+      'The Romantic Edit banner featuring a shimmering pale blush-rose organza maxi skirt with diagonal cascading chiffon ruffles',
   },
   {
     slug: 'after-hours',
@@ -66,6 +81,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     accentBg: '#49332E',
     accentText: '#FAF6F2',
     image: '/assets/products/bag_mulberry_crescent.jpg',
+    imageAlt:
+      'After Hours collection banner showcasing a glossy deep mulberry pleated hobo shoulder bag with silver ring clasps and front buckle tabs',
   },
   {
     slug: 'vintage-daydream',
@@ -78,6 +95,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     accentBg: '#FAF6F2',
     accentText: '#49332E',
     image: '/assets/products/top_sage_halter.jpg',
+    imageAlt:
+      'Vintage Daydream banner displaying an olive-green woodland floral mesh halter top with a deep V-neck and pointed handkerchief hem on a mannequin',
   },
   {
     slug: 'playful-collection',
@@ -90,6 +109,8 @@ export const COLLECTIONS: CollectionMeta[] = [
     accentBg: '#E6B8C7',
     accentText: '#49332E',
     image: '/assets/products/mini_star_patch_denim.jpg',
+    imageAlt:
+      'The Playful Collection banner highlighting a faded indigo denim mini skirt appliquéd with three dark raw-edge star patches and frayed hems',
   },
 ];
 
@@ -135,6 +156,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_sage_halter.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Olive-sage botanical print mesh halter top with plunging V-neckline and jagged handkerchief hem styled with black mini skirt, layered beaded necklaces, and black shoulder bag on a white mannequin',
+    hoverImageAlt:
+      'Sylvan Moss Handkerchief Halter shown in the top-left corner of the Clishq Y2K halters lookbook sheet alongside berry, paisley, and pinstripe halter styles',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -159,6 +184,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_berry_halter.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Dusty berry-rose floral print halter top with a twisted gathered bust, flared peplum drape, silver pendant necklace, and frayed denim shorts on a white torso mannequin',
+    hoverImageAlt:
+      'Bramble Ruched Bust Halter featured on the Clishq nine-piece halter styling sheet with matching Y2K tops',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -182,6 +211,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_teal_cami.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Deep teal sheer paisley mesh spaghetti-strap camisole with lettuce-ruffle asymmetric hem, stone pendant necklaces, and denim mini skirt on a white mannequin',
+    hoverImageAlt:
+      'Twilight Paisley Asymmetrical Cami displayed in the top-right slot of the Clishq Y2K halter and cami archive sheet',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -205,6 +238,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_amber_paisley.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Warm brown and sepia paisley chiffon halter top with wooden-beaded cord straps, split handkerchief front, denim shorts, and black shoulder bag on a mannequin',
+    hoverImageAlt:
+      'Sienna Paisley O-Ring Halter arranged on the middle row of the Clishq Y2K halter lookbook sheet',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -229,6 +266,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_mulberry_beaded.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Deep wine-mulberry georgette plunge halter top with floral sequin embroidery, layered cross necklace, denim mini skirt, and black leatherette purse on a mannequin',
+    hoverImageAlt:
+      'Mulberry Beaded Plunge Halter shown on the lower row of the Clishq Y2K evening halters styling sheet',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -251,6 +292,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_nocturne_graphic.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Black fitted Y2K halter top with a bronze centre bust O-ring, gothic crest graphic print, silver necklaces, white shoulder bag, and grey low-rise jeans on a mannequin',
+    hoverImageAlt:
+      'Nocturne O-Ring Graphic Halter displayed on the bottom row of the Clishq Y2K halters style sheet',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -273,6 +318,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/top_pinstripe_halter.jpg',
     hoverImage: SHEET_IMAGES.halters,
+    imageAlt:
+      'Black tailored suiting halter top with crisp white pinstripes, deep V-neck, shirred midsection, cross necklace, chocolate brown shoulder bag, and denim mini skirt',
+    hoverImageAlt:
+      'Midnight Pinstripe Halter Top featured on the bottom-right corner of the Clishq Y2K halters archive sheet',
     silhouette: 'ribbon-blouse',
     studioPlate: true,
   },
@@ -298,6 +347,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/mini_star_patch_denim.jpg',
     hoverImage: SHEET_IMAGES.minis,
+    imageAlt:
+      'Low-rise washed blue denim Y2K mini skirt featuring three dark indigo raw-edge star patches stitched across the front and a slightly frayed hem',
+    hoverImageAlt:
+      'Constellation Star-Patch Denim Mini shown alongside belted Y2K denim and pleated mini skirts on the Clishq mini skirt archive sheet',
     silhouette: 'y2k-mini',
     studioPlate: true,
   },
@@ -321,6 +374,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/mini_pleated_foldover.jpg',
     hoverImage: SHEET_IMAGES.minis,
+    imageAlt:
+      'Heather grey box-pleated Y2K knit mini skirt with a wide ivory ribbed fold-over waistband and double side buckle tabs on white background',
+    hoverImageAlt:
+      'Ivory Fold-Over Pleated Mini displayed next to washed denim mini skirts on the Clishq Y2K mini skirt curation sheet',
     silhouette: 'y2k-mini',
     studioPlate: true,
   },
@@ -343,6 +400,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/mini_obsidian_belted.jpg',
     hoverImage: SHEET_IMAGES.minis,
+    imageAlt:
+      'Black low-rise Y2K micro mini skirt with a wide integrated eyelet belt, rectangular silver metal buckle, and vertical side zipper detail',
+    hoverImageAlt:
+      'Obsidian Buckled Micro Mini featured at the top-left of the Clishq belted mini skirt editorial archive sheet',
     silhouette: 'y2k-mini',
     studioPlate: true,
   },
@@ -365,6 +426,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/mini_indigo_o_ring.jpg',
     hoverImage: SHEET_IMAGES.minis,
+    imageAlt:
+      'Dark-rinse indigo Y2K denim mini skirt with curved front patch pockets, contrast topstitching, and a wide grommet belt with a round brass O-ring buckle',
+    hoverImageAlt:
+      'Indigo O-Ring Belted Denim Mini shown at the top-right of the Clishq denim mini skirt sheet',
     silhouette: 'y2k-mini',
     studioPlate: true,
   },
@@ -387,6 +452,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/mini_cargo_pocket.jpg',
     hoverImage: SHEET_IMAGES.minis,
+    imageAlt:
+      'Matte black A-line cargo mini skirt featuring twin pleated front flap pockets and a belted waist with a rectangular silver buckle and eyelets',
+    hoverImageAlt:
+      'Velvet-Black Cargo Pocket Mini shown on the bottom row of the Clishq Y2K mini skirt archive sheet',
     silhouette: 'y2k-mini',
     studioPlate: true,
   },
@@ -412,6 +481,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_pearl_chiffon.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Blush-pink and champagne iridescent organza maxi skirt featuring softly diagonal cascading chiffon ruffle tiers',
+    hoverImageAlt:
+      'Rose-Pearl Shimmer Tiered Maxi pictured on the bottom row of the Clishq fairy and boho maxi skirts editorial sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -435,6 +508,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_crimson_tiered.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Deep terracotta-mulberry crinkle chiffon maxi skirt with three wide ruffled horizontal tiers and intricate vintage paisley print',
+    hoverImageAlt:
+      'Mulberry Paisley Tiered Maxi featured on the second row of the Clishq flowing maxi skirt archive sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -457,6 +534,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_camel_corset_skirt.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Warm camel-brown micro-suede yoke fairy skirt with front corset tie lacing and asymmetric flowing draped crepe hem',
+    hoverImageAlt:
+      'Corset-Laced Fairy Flounce Skirt arranged beside bohemian floral and tiered skirts on the Clishq maxi sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -480,6 +561,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_butterfly_mesh.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Taupe and blush stretch-mesh maxi skirt covered in sepia monarch butterfly illustrations with a waist sash tie and fluted mermaid ruffle hem',
+    hoverImageAlt:
+      'Monarch Mesh Mermaid Maxi showcased on the bottom row of the Clishq whimsical maxi skirts archive sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -502,6 +587,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_forest_floral.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Olive-forest green stretch tulle mermaid skirt patterned with delicate black botanical wildflowers in a hip-skimming flared silhouette',
+    hoverImageAlt:
+      'Forest Botanical Mermaid Skirt featured on the second row of the Clishq botanical maxi skirt archive sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -524,6 +613,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_meadow_asym.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Sage-green chiffon floral skirt with cream and dusty rose meadow blossoms, lightly gathered waist, and asymmetrical pointed handkerchief hem',
+    hoverImageAlt:
+      'Meadow Rose Handkerchief Skirt displayed on the right column of the Clishq fairy maxi skirts archive sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -546,6 +639,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_moss_wrap.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Earthy moss-green and rust floral draped maxi skirt featuring a knotted side-tie waist sash and flowing uneven bias hem',
+    hoverImageAlt:
+      'Woodland Moss Draped Maxi Skirt shown at the top-left of the Clishq Y2K fairy maxi skirts sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -568,6 +665,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/maxi_ruffle_mocha.jpg',
     hoverImage: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Chocolate mocha layered chiffon maxi skirt in muted floral print with diagonal overlapping ruffle tiers and sheer lettuce-edge hem',
+    hoverImageAlt:
+      'Truffle Tiered Chiffon Maxi shown at the top row of the Clishq bohemian maxi skirt curation sheet',
     silhouette: 'tiered-skirt',
     studioPlate: true,
   },
@@ -593,6 +694,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/bag_mulberry_crescent.jpg',
     hoverImage: SHEET_IMAGES.bags,
+    imageAlt:
+      'Glossy deep burgundy-mulberry pebbled leatherette crescent shoulder bag with pleated front body, metallic logo plaque, and chunky silver ring straps',
+    hoverImageAlt:
+      'Mulberry Leather Crescent Hobo shown at top-center of the Clishq vintage Y2K handbags editorial collection sheet',
     silhouette: 'pearl-bag',
     studioPlate: true,
   },
@@ -616,6 +721,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/bag_midnight_chain.jpg',
     hoverImage: SHEET_IMAGES.bags,
+    imageAlt:
+      'Slouchy black Y2K faux-leather shoulder bag decorated with draped silver star-charm chains, round metal zipper pulls, and decorative button pins',
+    hoverImageAlt:
+      'Midnight Star-Chain Shoulder Bag featured alongside distressed olive and navy Y2K bags on the Clishq handbag sheet',
     silhouette: 'pearl-bag',
     studioPlate: true,
   },
@@ -638,6 +747,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/bag_olive_pocket_hobo.jpg',
     hoverImage: SHEET_IMAGES.bags,
+    imageAlt:
+      'Washed olive-brown faux-leather hobo tote bag with contrast tan stitching, antique flower zipper charms, vertical side zips, and a front snap pocket',
+    hoverImageAlt:
+      'Sage-Olive Utility Pocket Hobo centered on the Clishq vintage Y2K handbags archive sheet',
     silhouette: 'pearl-bag',
     studioPlate: true,
   },
@@ -660,6 +773,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/bag_twilight_satchel.jpg',
     hoverImage: SHEET_IMAGES.bags,
+    imageAlt:
+      'Glazed deep twilight-navy Y2K bowling bag satchel featuring silver O-ring strap hardware, a central buckle strap, and twin buckled front cargo pockets',
+    hoverImageAlt:
+      'Twilight Twin-Buckle Satchel shown at the bottom-right of the Clishq vintage handbags collection sheet',
     silhouette: 'pearl-bag',
     studioPlate: true,
   },
@@ -685,6 +802,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/clips_silver_bow_set.jpg',
     hoverImage: SHEET_IMAGES.clips,
+    imageAlt:
+      'Close-up of glossy silver bow hair clips alongside flat metallic ribbon barrettes inset with faceted baby-pink crystal hearts on a white background',
+    hoverImageAlt:
+      'Silver Satin-Finish Bow Clip Duo displayed on the top-left of the full Clishq Y2K silver hair clips sheet',
     silhouette: 'ribbon-choker',
     studioPlate: true,
   },
@@ -708,6 +829,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/clips_starlight_pins.jpg',
     hoverImage: SHEET_IMAGES.clips,
+    imageAlt:
+      'Assorted silver Y2K hair clips including an open-star outline clip, a triple pavé rhinestone star barrette, silver three-star clip, and crystal snap pin',
+    hoverImageAlt:
+      'Starlight Rhinestone Hair Pin Set arranged across the center of the full Clishq silver hair accessories flat-lay',
     silhouette: 'ribbon-choker',
     studioPlate: true,
   },
@@ -730,6 +855,10 @@ export const GARMENTS: Garment[] = [
     ],
     primaryImage: '/assets/products/clips_blossom_charms.jpg',
     hoverImage: SHEET_IMAGES.clips,
+    imageAlt:
+      'Mirror-silver hair snap clips with dangling kitty and ribbon bow charms paired beside sculpted double-flower alligator clips and glitter snap pins',
+    hoverImageAlt:
+      'Filigree Blossom and Bow Snap Pins featured on the lower section of the Clishq Y2K hair clip sheet',
     silhouette: 'ribbon-choker',
     studioPlate: true,
   },
@@ -747,6 +876,8 @@ export const LOOKBOOK_SPREADS: LookbookSpread[] = [
     pullQuote: '“Dressing up should feel like slipping a secret note into your own pocket.”',
     photographerNote: 'Curated Fairy Maxi & Rose Edit · ₹499 – ₹1,799',
     image: SHEET_IMAGES.maxis,
+    imageAlt:
+      'Issue 01 The Romantic Edit lookbook sheet showcasing sixteen fairy and boho maxi skirts with cascading rose organza ruffles, suede lace-ups, and tiered paisley chiffon',
     surfaceBg: '#49332E',
     surfaceText: '#FAF6F2',
     garmentIds: ['pearl-shimmer-tiered', 'berry-ruched-halter', 'silver-bow-barrette-set'],
@@ -762,6 +893,8 @@ export const LOOKBOOK_SPREADS: LookbookSpread[] = [
     pullQuote: '“A little dramatic, entirely self-possessed, and built for late trains home.”',
     photographerNote: 'Curated Leatherette Bag Archive · ₹899 – ₹1,999',
     image: SHEET_IMAGES.bags,
+    imageAlt:
+      'Issue 02 After Hours lookbook sheet presenting vintage Y2K slouch bags in deep mulberry, studded black with silver star chains, distressed olive, and glazed navy',
     surfaceBg: '#E6B8C7',
     surfaceText: '#49332E',
     garmentIds: ['midnight-star-chain-bag', 'mulberry-crescent-hobo', 'mulberry-beaded-halter'],
@@ -777,6 +910,8 @@ export const LOOKBOOK_SPREADS: LookbookSpread[] = [
     pullQuote: '“Soft pink calms the dark chocolate; together they look like an enchanted confection.”',
     photographerNote: 'Curated Halter & Mesh Study · ₹599 – ₹1,799',
     image: SHEET_IMAGES.halters,
+    imageAlt:
+      'Issue 03 Vintage Daydream lookbook sheet pairing nine Y2K halters and camisoles in moss mesh, sepia paisley, berry knit, and striped suiting on mannequins',
     surfaceBg: '#49332E',
     surfaceText: '#FAF6F2',
     garmentIds: ['moss-fairy-halter', 'monarch-butterfly-maxi', 'olive-multi-pocket-bag'],
@@ -792,6 +927,8 @@ export const LOOKBOOK_SPREADS: LookbookSpread[] = [
     pullQuote: '“Whimsy isn’t fragile—it wears star denim and silver clips first.”',
     photographerNote: 'Curated Denim Mini & Hair Clip Archive · ₹499 – ₹1,299',
     image: SHEET_IMAGES.minis,
+    imageAlt:
+      'Issue 04 The Playful Collection lookbook sheet featuring washed star-patch denim minis, brass O-ring denim skirts, cargo minis, and a fold-over pleated knit skirt',
     surfaceBg: '#FAF6F2',
     surfaceText: '#49332E',
     garmentIds: ['star-patch-denim-mini', 'foldover-pleat-mini', 'starlight-rhinestone-clips'],

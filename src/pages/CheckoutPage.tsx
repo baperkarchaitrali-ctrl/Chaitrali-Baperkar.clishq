@@ -3,6 +3,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatRupees, getGarmentById } from '../data/catalog';
 import { PaymentMethod } from '../types';
+import { OptimizedPicture } from '../components/OptimizedPicture';
 import { StarSparkleIcon } from '../components/icons/WhimsicalMotifs';
 
 export const CheckoutPage: React.FC = () => {
@@ -31,7 +32,9 @@ export const CheckoutPage: React.FC = () => {
       <div className="min-h-[70vh] bg-[#49332E] text-[#FAF6F2] flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-[#FAF6F2] text-[#000000] atelier-frame rounded-3xl p-8 text-center space-y-4">
           <StarSparkleIcon metallic className="w-7 h-7 mx-auto" />
-          <h1 className="font-pixel text-2xl sm:text-3xl text-[#49332E]">Your bag is waiting</h1>
+          <h1 className="font-pixel text-2xl sm:text-3xl text-[#49332E]">
+            Your Y2K Fashion Bag Is Waiting
+          </h1>
           <p className="text-sm text-[#000000]/80">
             Select a halter, mini skirt, fairy maxi, or vintage bag before visiting checkout.
           </p>
@@ -77,7 +80,7 @@ export const CheckoutPage: React.FC = () => {
           onClick={() => navigate({ view: 'shop', category: 'all', collection: 'all' })}
           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#FAF6F2] bg-[#362420] chrome-ring px-4 py-2 rounded-full hover:bg-[#FAF6F2] hover:text-[#49332E] mb-8 cursor-pointer font-medium transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Continue Shopping</span>
         </button>
 
@@ -92,100 +95,137 @@ export const CheckoutPage: React.FC = () => {
                 Atelier Dispatch
               </p>
               <h1 className="mt-1 font-pixel text-3xl sm:text-4xl text-[#49332E]">
-                Shipping &amp; Keepsake Details
+                Y2K Fashion Shipping &amp; Keepsake Details
               </h1>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-full-name"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   Full Name
                 </label>
                 <input
+                  id="checkout-full-name"
                   type="text"
                   required
                   minLength={2}
+                  autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-email"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   Email Address
                 </label>
                 <input
+                  id="checkout-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-phone"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   Phone Number
                 </label>
                 <input
+                  id="checkout-phone"
                   type="tel"
                   required
                   minLength={6}
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-address"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   Street Address
                 </label>
                 <input
+                  id="checkout-address"
                   type="text"
                   required
                   minLength={4}
+                  autoComplete="street-address"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-city"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   City
                 </label>
                 <input
+                  id="checkout-city"
                   type="text"
                   required
                   minLength={2}
+                  autoComplete="address-level2"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5">
+                <label
+                  htmlFor="checkout-postal-code"
+                  className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium mb-1.5"
+                >
                   Postal Code
                 </label>
                 <input
+                  id="checkout-postal-code"
                   type="text"
                   required
                   minLength={3}
+                  autoComplete="postal-code"
                   value={postalCode}
                   onChange={(e) => setPostalCode(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:outline-none focus:border-[#49332E]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8] text-sm text-[#000000] focus:border-[#49332E]"
                 />
               </div>
             </div>
 
             <div className="space-y-3 pt-2">
-              <span className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium">
+              <span
+                id="checkout-payment-label"
+                className="block text-xs uppercase tracking-[0.16em] text-[#49332E] font-medium"
+              >
                 Payment Method (Boutique Demo)
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div
+                role="radiogroup"
+                aria-labelledby="checkout-payment-label"
+                className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+              >
                 {[
                   { id: 'card' as const, label: 'Card Payment' },
                   { id: 'apple_pay' as const, label: 'Express Pay' },
@@ -194,6 +234,8 @@ export const CheckoutPage: React.FC = () => {
                   <button
                     key={opt.id}
                     type="button"
+                    role="radio"
+                    aria-checked={paymentMethod === opt.id}
                     onClick={() => setPaymentMethod(opt.id)}
                     className={`py-3 px-4 rounded-xl border text-xs uppercase tracking-wider cursor-pointer transition-colors ${
                       paymentMethod === opt.id
@@ -208,7 +250,10 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {errorMsg && (
-              <p className="text-xs text-[#49332E] bg-[#E6B8C7] border border-[#49332E] px-4 py-2.5 rounded-xl">
+              <p
+                role="alert"
+                className="text-xs text-[#49332E] bg-[#E6B8C7] border border-[#49332E] px-4 py-2.5 rounded-xl"
+              >
                 {errorMsg}
               </p>
             )}
@@ -222,7 +267,7 @@ export const CheckoutPage: React.FC = () => {
             </button>
 
             <div className="flex items-center justify-center gap-2 text-xs text-[#49332E]">
-              <ShieldCheck className="w-4 h-4 text-[#E6B8C7]" />
+              <ShieldCheck className="w-4 h-4 text-[#E6B8C7]" aria-hidden="true" />
               <span>Wrapped in crisp tissue &amp; pink ribbon · No live card charge</span>
             </div>
           </form>
@@ -241,18 +286,19 @@ export const CheckoutPage: React.FC = () => {
                         garment.studioPlate ? 'bg-[#FFFFFF] p-1' : ''
                       }`}
                     >
-                      <img
+                      <OptimizedPicture
                         src={garment.primaryImage}
-                        alt={garment.name}
-                        referrerPolicy="no-referrer"
-                        className={`w-full h-full ${
+                        alt={garment.imageAlt}
+                        sizes="64px"
+                        className="block w-full h-full"
+                        imgClassName={`w-full h-full ${
                           garment.studioPlate ? 'object-contain' : 'object-cover'
                         }`}
                       />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-base text-[#49332E] truncate">{garment.name}</p>
-                      <p className="text-xs text-[#000000]/75">
+                      <p className="text-xs text-[#000000]/80">
                         Size {item.size} · {item.colorName} × {item.quantity}
                       </p>
                     </div>

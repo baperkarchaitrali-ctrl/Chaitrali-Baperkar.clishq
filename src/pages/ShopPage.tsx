@@ -1,10 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import {
   CLOTHING_CATEGORIES,
   COLLECTIONS,
   GARMENTS,
 } from '../data/catalog';
+import { getPathForRoute } from '../data/routes';
+import {
+  applySeoMetadata,
+  getSeoDescriptionForShopFilters,
+  getSeoTitleForShopFilters,
+} from '../data/seoTitles';
 import { ClothingCategory, CollectionSlug } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { StarSparkleIcon } from '../components/icons/WhimsicalMotifs';
@@ -12,6 +18,7 @@ import { StarSparkleIcon } from '../components/icons/WhimsicalMotifs';
 interface ShopPageProps {
   initialCategory?: ClothingCategory | 'all';
   initialCollection?: CollectionSlug | 'all';
+  initialLabelFilter?: 'all' | 'New Arrival' | 'Best Seller';
 }
 
 type SortOption = 'curated' | 'price-asc' | 'price-desc' | 'newest';
@@ -21,13 +28,24 @@ type PriceBand = 'all' | 'under-999' | '1000-1499' | '1500-2000';
 export const ShopPage: React.FC<ShopPageProps> = ({
   initialCategory = 'all',
   initialCollection = 'all',
+  initialLabelFilter = 'all',
 }) => {
-  const { navigate } = useStore();
+  const { navigate, syncUrlPath } = useStore();
   const [category, setCategory] = useState<ClothingCategory | 'all'>(initialCategory);
   const [collection, setCollection] = useState<CollectionSlug | 'all'>(initialCollection);
-  const [labelFilter, setLabelFilter] = useState<LabelFilter>('all');
+  const [labelFilter, setLabelFilter] = useState<LabelFilter>(initialLabelFilter);
   const [priceBand, setPriceBand] = useState<PriceBand>('all');
   const [sortBy, setSortBy] = useState<SortOption>('curated');
+
+  useEffect(() => {
+    const activeRoute = { view: 'shop' as const, category, collection, labelFilter };
+    syncUrlPath(activeRoute);
+    applySeoMetadata(
+      getSeoTitleForShopFilters(category, collection, labelFilter),
+      getSeoDescriptionForShopFilters(category, collection, labelFilter),
+      { canonicalPath: getPathForRoute(activeRoute), indexable: true },
+    );
+  }, [category, collection, labelFilter, syncUrlPath]);
 
   const filteredGarments = useMemo(() => {
     const list = GARMENTS.filter((item) => {
@@ -52,6 +70,21 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     });
   }, [category, collection, labelFilter, priceBand, sortBy]);
 
+  const shopHeading = useMemo(() => {
+    if (labelFilter === 'New Arrival') return 'Y2K Fashion New Arrivals Drop';
+    if (labelFilter === 'Best Seller') return 'Y2K Fashion Best Sellers & Fan Favorites';
+    if (category === 'tops-corsets') return 'Y2K Fashion Halters & Fitted Tops';
+    if (category === 'mini-skirts') return 'Y2K Fashion Denim & Pleated Mini Skirts';
+    if (category === 'maxi-skirts') return 'Y2K Fashion Whimsical Fairy Maxi Skirts';
+    if (category === 'handbags') return 'Y2K Fashion Vintage Bags & Crescent Hobos';
+    if (category === 'hair-clips') return 'Y2K Fashion Star-Inspired Hair Clips';
+    if (collection !== 'all') {
+      const col = COLLECTIONS.find((c) => c.slug === collection);
+      if (col) return `Y2K Fashion: ${col.title}`;
+    }
+    return 'Y2K Fashion & Whimsical Wardrobe Archive';
+  }, [category, collection, labelFilter]);
+
   return (
     <div className="bg-[#49332E] text-[#FAF6F2] min-h-screen">
       {/* Editorial Header Band */}
@@ -63,7 +96,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <span>Atelier Wardrobe · ₹499 to ₹2,000</span>
             </p>
             <h1 className="mt-2 font-pixel text-3xl sm:text-5xl text-[#FAF6F2]">
-              The Wardrobe Archive
+              {shopHeading}
             </h1>
             <p className="mt-2 text-sm text-[#FAF6F2]/80 max-w-xl">
               Explore Y2K halters, denim &amp; pleated minis, fairy maxi skirts, leatherette handbags, and silver hair clips. Hover any card to preview the full collection sheet.
@@ -76,15 +109,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       </section>
 
       {/* Filter & Sort Controls */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <section aria-label="Wardrobe filters and catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <h2 className="sr-only">Filter and Browse Garments</h2>
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by garment category" className="flex flex-wrap gap-2">
           {CLOTHING_CATEGORIES.map((cat) => {
             const active = category === cat.slug;
             return (
               <button
                 key={cat.slug}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setCategory(cat.slug)}
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   active
@@ -100,17 +135,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
         {/* Collection + Badge + Price + Sort Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#D8DFE8]/25">
-          <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Filter by chapter" className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] uppercase tracking-[0.2em] text-[#E6B8C7] font-semibold mr-1">
               Chapter:
             </span>
             <button
               type="button"
+              aria-pressed={collection === 'all'}
               onClick={() => setCollection('all')}
               className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                 collection === 'all'
                   ? 'bg-[#E6B8C7] text-[#49332E] font-semibold'
-                  : 'text-[#FAF6F2]/80 hover:bg-[#FAF6F2]/10 hover:text-[#FAF6F2]'
+                  : 'text-[#FAF6F2]/85 hover:bg-[#FAF6F2]/10 hover:text-[#FAF6F2]'
               }`}
             >
               All Chapters
@@ -119,11 +155,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <button
                 key={col.slug}
                 type="button"
+                aria-pressed={collection === col.slug}
                 onClick={() => setCollection(col.slug)}
                 className={`px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
                   collection === col.slug
                     ? 'bg-[#E6B8C7] text-[#49332E] font-semibold'
-                    : 'text-[#FAF6F2]/80 hover:bg-[#FAF6F2]/10 hover:text-[#FAF6F2]'
+                    : 'text-[#FAF6F2]/85 hover:bg-[#FAF6F2]/10 hover:text-[#FAF6F2]'
                 }`}
               >
                 {col.title}
@@ -132,11 +169,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <label htmlFor="shop-price-filter" className="sr-only">
+              Filter by rupee price range
+            </label>
             <select
+              id="shop-price-filter"
               value={priceBand}
               onChange={(e) => setPriceBand(e.target.value as PriceBand)}
-              aria-label="Filter by rupee price range"
-              className="px-4 py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:outline-none focus:border-[#E6B8C7]"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:border-[#E6B8C7]"
             >
               <option value="all">Price: ₹499 – ₹2,000</option>
               <option value="under-999">₹499 – ₹999</option>
@@ -144,22 +184,28 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               <option value="1500-2000">₹1,500 – ₹2,000</option>
             </select>
 
+            <label htmlFor="shop-label-filter" className="sr-only">
+              Filter by release badge
+            </label>
             <select
+              id="shop-label-filter"
               value={labelFilter}
               onChange={(e) => setLabelFilter(e.target.value as LabelFilter)}
-              aria-label="Filter by highlight label"
-              className="px-4 py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:outline-none focus:border-[#E6B8C7]"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:border-[#E6B8C7]"
             >
               <option value="all">All Releases</option>
               <option value="New Arrival">New Arrivals Only</option>
               <option value="Best Seller">Best Sellers Only</option>
             </select>
 
+            <label htmlFor="shop-sort-order" className="sr-only">
+              Sort garments
+            </label>
             <select
+              id="shop-sort-order"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              aria-label="Sort garments"
-              className="px-4 py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:outline-none focus:border-[#E6B8C7]"
+              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-full bg-[#FAF6F2] border border-[#D8DFE8] text-xs text-[#49332E] focus:border-[#E6B8C7]"
             >
               <option value="curated">Sort: Atelier Curated</option>
               <option value="newest">Sort: Newest Arrivals</option>

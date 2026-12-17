@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { COLLECTIONS, GARMENTS } from '../data/catalog';
+import { getPathForRoute } from '../data/routes';
+import {
+  applySeoMetadata,
+  getSeoDescriptionForCollection,
+  getSeoTitleForCollection,
+} from '../data/seoTitles';
 import { CollectionSlug } from '../types';
+import { OptimizedPicture } from '../components/OptimizedPicture';
 import { ProductCard } from '../components/ProductCard';
 import { BlossomMotifIcon, StarSparkleIcon } from '../components/icons/WhimsicalMotifs';
 
@@ -11,8 +18,21 @@ interface CollectionsPageProps {
 }
 
 export const CollectionsPage: React.FC<CollectionsPageProps> = ({ initialFocus }) => {
-  const { navigate } = useStore();
+  const { navigate, syncUrlPath } = useStore();
   const [activeSlug, setActiveSlug] = useState<CollectionSlug | 'all'>(initialFocus || 'all');
+
+  useEffect(() => {
+    const activeRoute = {
+      view: 'collections' as const,
+      focus: activeSlug === 'all' ? undefined : activeSlug,
+    };
+    syncUrlPath(activeRoute);
+    applySeoMetadata(
+      getSeoTitleForCollection(activeSlug),
+      getSeoDescriptionForCollection(activeSlug),
+      { canonicalPath: getPathForRoute(activeRoute), indexable: true },
+    );
+  }, [activeSlug, syncUrlPath]);
 
   const visibleCollections =
     activeSlug === 'all'
@@ -30,16 +50,19 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({ initialFocus }
               <span>Seasonal Worlds</span>
             </p>
             <h1 className="mt-2 font-pixel text-3xl sm:text-5xl text-[#FAF6F2]">
-              The Four Collections
+              {activeSlug === 'all'
+                ? 'Y2K Fashion Collections & Whimsical Edits'
+                : `Y2K Fashion: ${COLLECTIONS.find((c) => c.slug === activeSlug)?.title || 'Collections'}`}
             </h1>
             <p className="mt-2 text-sm text-[#FAF6F2]/80 max-w-2xl">
               Each CLISHQ chapter expresses a distinct silhouette mood—from romantic corsetry to crisp tailoring and playful Y2K pleats.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter collection chapters">
             <button
               type="button"
+              aria-pressed={activeSlug === 'all'}
               onClick={() => setActiveSlug('all')}
               className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] cursor-pointer transition-colors ${
                 activeSlug === 'all'
@@ -53,6 +76,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({ initialFocus }
               <button
                 key={c.slug}
                 type="button"
+                aria-pressed={activeSlug === c.slug}
                 onClick={() => setActiveSlug(c.slug)}
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] cursor-pointer transition-colors ${
                   activeSlug === c.slug
@@ -91,11 +115,13 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({ initialFocus }
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-5">
                     <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-[#FFFFFF] p-4 atelier-frame">
-                      <img
+                      <OptimizedPicture
                         src={col.image}
-                        alt={col.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain"
+                        alt={col.imageAlt}
+                        priority={idx === 0}
+                        sizes="(max-width: 1024px) 100vw, 480px"
+                        className="block w-full h-full"
+                        imgClassName="w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -133,7 +159,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({ initialFocus }
                         }`}
                       >
                         <span>Filter in Shop</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>

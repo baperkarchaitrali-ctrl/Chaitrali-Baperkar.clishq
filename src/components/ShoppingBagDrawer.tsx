@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatRupees, getGarmentById } from '../data/catalog';
+import { getProductPath } from '../data/routes';
+import { OptimizedPicture } from './OptimizedPicture';
 import { AtelierBagIcon, StarSparkleIcon } from './icons/WhimsicalMotifs';
 
 export const ShoppingBagDrawer: React.FC = () => {
@@ -17,6 +19,17 @@ export const ShoppingBagDrawer: React.FC = () => {
     totalAmount,
     navigate,
   } = useStore();
+
+  useEffect(() => {
+    if (!bagOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setBagOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [bagOpen, setBagOpen]);
 
   const freeShipRemaining = Math.max(0, 1499 - subtotal);
 
@@ -37,13 +50,17 @@ export const ShoppingBagDrawer: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'tween', duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bag-drawer-title"
             className="relative z-10 w-[92vw] max-w-md bg-[#FAF6F2] text-[#000000] h-full flex flex-col border-r-2 border-[#D8DFE8] shadow-2xl"
-            aria-label="Shopping Bag"
           >
             <div className="px-5 sm:px-6 py-5 border-b border-[#49332E]/15 flex items-center justify-between bg-[#49332E] text-[#FAF6F2]">
               <div className="flex items-center gap-2.5">
                 <AtelierBagIcon className="w-5 h-5 text-[#E6B8C7]" />
-                <h2 className="font-pixel text-xl sm:text-2xl text-[#FAF6F2]">Your Atelier Bag</h2>
+                <h2 id="bag-drawer-title" className="font-pixel text-xl sm:text-2xl text-[#FAF6F2]">
+                  Your Atelier Bag
+                </h2>
               </div>
               <button
                 type="button"
@@ -51,7 +68,7 @@ export const ShoppingBagDrawer: React.FC = () => {
                 className="p-2 text-[#FAF6F2] hover:bg-[#E6B8C7]/25 rounded-full cursor-pointer transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center"
                 aria-label="Close shopping bag"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -76,7 +93,7 @@ export const ShoppingBagDrawer: React.FC = () => {
                 <div className="py-20 text-center space-y-4">
                   <StarSparkleIcon metallic className="w-8 h-8 mx-auto" />
                   <p className="font-pixel text-xl text-[#49332E]">Your garment bag is empty</p>
-                  <p className="text-sm text-[#49332E]/75 max-w-xs mx-auto">
+                  <p className="text-sm text-[#49332E]/85 max-w-xs mx-auto">
                     Explore halters, denim minis, fairy maxis, and handbags in the boutique.
                   </p>
                   <button
@@ -94,57 +111,71 @@ export const ShoppingBagDrawer: React.FC = () => {
                 bag.map((item) => {
                   const garment = getGarmentById(item.productId);
                   if (!garment) return null;
+                  const productHref = getProductPath(garment.id);
                   return (
                     <div
                       key={item.id}
                       className="flex gap-4 p-3.5 rounded-xl bg-[#FFFFFF] border border-[#D8DFE8]"
                     >
-                      <div
-                        onClick={() => {
-                          setBagOpen(false);
-                          navigate({ view: 'product', productId: garment.id });
+                      <a
+                        href={productHref}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            setBagOpen(false);
+                            navigate({ view: 'product', productId: garment.id });
+                          }
                         }}
-                        className={`w-20 h-24 rounded-lg shrink-0 overflow-hidden cursor-pointer border border-[#D8DFE8] ${
+                        className={`w-20 h-24 rounded-lg shrink-0 overflow-hidden cursor-pointer border border-[#D8DFE8] block ${
                           garment.studioPlate ? 'bg-[#FFFFFF] p-1' : ''
                         }`}
                       >
-                        <img
+                        <span className="sr-only">View {garment.name}: </span>
+                        <OptimizedPicture
                           src={garment.primaryImage}
-                          alt={garment.name}
-                          referrerPolicy="no-referrer"
-                          className={`w-full h-full ${
+                          alt={garment.imageAlt}
+                          sizes="80px"
+                          className="block w-full h-full"
+                          imgClassName={`w-full h-full ${
                             garment.studioPlate ? 'object-contain' : 'object-cover'
                           }`}
                         />
-                      </div>
+                      </a>
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <h3
-                              onClick={() => {
-                                setBagOpen(false);
-                                navigate({ view: 'product', productId: garment.id });
-                              }}
-                              className="font-medium text-base text-[#49332E] leading-tight cursor-pointer hover:text-[#000000]"
-                            >
-                              {garment.name}
+                            <h3 className="font-medium text-base text-[#49332E] leading-tight">
+                              <a
+                                href={productHref}
+                                onClick={(e) => {
+                                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                    e.preventDefault();
+                                    setBagOpen(false);
+                                    navigate({ view: 'product', productId: garment.id });
+                                  }
+                                }}
+                                className="hover:text-[#000000] hover:underline"
+                              >
+                                {garment.name}
+                              </a>
                             </h3>
                             <button
                               type="button"
                               onClick={() => void removeFromBag(item.id)}
-                              className="text-[#49332E]/60 hover:text-[#000000] cursor-pointer p-1"
+                              className="text-[#49332E]/80 hover:text-[#000000] cursor-pointer p-1"
                               aria-label={`Remove ${garment.name}`}
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-4 h-4" aria-hidden="true" />
                             </button>
                           </div>
-                          <div className="mt-1 flex items-center gap-2 text-xs text-[#49332E]/75">
+                          <div className="mt-1 flex items-center gap-2 text-xs text-[#49332E]/85">
                             <span
+                              aria-hidden="true"
                               className="w-3 h-3 rounded-full border border-[#49332E]/40 shrink-0"
                               style={{ backgroundColor: item.colorHex }}
                             />
                             <span>{item.colorName}</span>
-                            <span>·</span>
+                            <span aria-hidden="true">·</span>
                             <span>Size {item.size}</span>
                           </div>
                         </div>
@@ -155,18 +186,18 @@ export const ShoppingBagDrawer: React.FC = () => {
                               type="button"
                               onClick={() => void updateBagQuantity(item.id, item.quantity - 1)}
                               className="p-2 text-[#49332E] hover:bg-[#E6B8C7]/55 rounded-l-full cursor-pointer"
-                              aria-label="Decrease quantity"
+                              aria-label={`Decrease ${garment.name} quantity`}
                             >
-                              <Minus className="w-3.5 h-3.5" />
+                              <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                             <span className="px-2.5 text-xs text-[#000000] tabular-nums">{item.quantity}</span>
                             <button
                               type="button"
                               onClick={() => void updateBagQuantity(item.id, item.quantity + 1)}
                               className="p-2 text-[#49332E] hover:bg-[#E6B8C7]/55 rounded-r-full cursor-pointer"
-                              aria-label="Increase quantity"
+                              aria-label={`Increase ${garment.name} quantity`}
                             >
-                              <Plus className="w-3.5 h-3.5" />
+                              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           </div>
                           <span className="font-semibold text-base text-[#49332E] tabular-nums">

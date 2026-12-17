@@ -20,7 +20,7 @@ export const ConfirmationPage: React.FC<ConfirmationPageProps> = ({ order }) => 
             Parcel Reserved · {order.orderNumber}
           </p>
           <h1 className="font-pixel text-3xl sm:text-5xl text-[#49332E]">
-            Thank you, {order.fullName.split(' ')[0]}
+            Your Y2K Fashion Order Is Confirmed, {order.fullName.split(' ')[0]}
           </h1>
           <p className="text-sm text-[#000000]/80 max-w-md mx-auto">
             Your CLISHQ pieces are being pressed, wrapped in crisp off-white tissue, and tied with baby pink ribbon.
@@ -29,7 +29,7 @@ export const ConfirmationPage: React.FC<ConfirmationPageProps> = ({ order }) => 
 
         <div className="rounded-2xl bg-[#FFFFFF] border border-[#D8DFE8] p-5 space-y-3">
           <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#49332E] font-medium">
-            <span>Ordered Pieces</span>
+            <h2>Ordered Pieces</h2>
             <StarSparkleIcon metallic className="w-3.5 h-3.5" />
           </div>
           <div className="divide-y divide-[#D8DFE8]">
@@ -37,7 +37,7 @@ export const ConfirmationPage: React.FC<ConfirmationPageProps> = ({ order }) => 
               <div key={`${item.productId}-${idx}`} className="py-3 flex justify-between gap-4 text-sm">
                 <div>
                   <p className="font-medium text-base text-[#49332E]">{item.name}</p>
-                  <p className="text-xs text-[#000000]/75">
+                  <p className="text-xs text-[#000000]/80">
                     Size {item.size} · {item.colorName} × {item.quantity}
                   </p>
                 </div>

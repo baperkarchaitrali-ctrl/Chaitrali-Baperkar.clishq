@@ -53,6 +53,8 @@ export interface Garment {
   colors: GarmentColor[];
   primaryImage: string;
   hoverImage: string;
+  imageAlt: string;
+  hoverImageAlt: string;
   silhouette: GarmentSilhouette;
   imageFocus?: string;
   studioPlate?: boolean;
@@ -68,6 +70,7 @@ export interface CollectionMeta {
   accentBg: string;
   accentText: string;
   image: string;
+  imageAlt: string;
 }
 
 export interface LookbookSpread {
@@ -80,6 +83,7 @@ export interface LookbookSpread {
   pullQuote: string;
   photographerNote: string;
   image: string;
+  imageAlt: string;
   surfaceBg: string;
   surfaceText: string;
   garmentIds: string[];
@@ -131,12 +135,44 @@ export interface OrderRecord {
   persistedToCloud: boolean;
 }
 
+export interface JournalSection {
+  heading: string;
+  paragraphs: string[];
+  pullQuote?: string;
+}
+
+export interface JournalArticle {
+  id: string;
+  issueLabel: string;
+  readTime: string;
+  publishedDate: string;
+  author: string;
+  title: string;
+  subtitle: string;
+  excerpt: string;
+  coverImage: string;
+  coverKey?: string;
+  coverAlt: string;
+  coverCaption: string;
+  introParagraphs: string[];
+  sections: JournalSection[];
+  closingNote: string;
+  featuredGarmentIds: string[];
+}
+
 export type AppRoute =
   | { view: 'home' }
-  | { view: 'shop'; category?: ClothingCategory | 'all'; collection?: CollectionSlug | 'all' }
+  | {
+      view: 'shop';
+      category?: ClothingCategory | 'all';
+      collection?: CollectionSlug | 'all';
+      labelFilter?: 'all' | 'New Arrival' | 'Best Seller';
+    }
   | { view: 'product'; productId: string }
   | { view: 'collections'; focus?: CollectionSlug }
   | { view: 'lookbook' }
+  | { view: 'journal'; articleId?: string }
   | { view: 'about' }
   | { view: 'checkout' }
-  | { view: 'confirmation'; order: OrderRecord };
+  | { view: 'confirmation'; order: OrderRecord }
+  | { view: 'not-found'; requestedPath?: string };
